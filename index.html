@@ -1,10 +1,123 @@
-<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrepPulse</title><link rel="stylesheet" href="css/style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
-<div id="auth" class="auth"><div class="brand">Prep<span>Pulse</span></div><div class="authbox"><div id="login"><small>WELCOME BACK</small><h1>Login to PrepPulse</h1><p>Continue your mock-test preparation.</p><input id="le" type="email" placeholder="Email"><input id="lp" type="password" placeholder="Password"><button onclick="login()">Login</button><p>New here? <a onclick="signupView()">Create account</a></p></div><div id="signup" class="hide"><small>GET STARTED</small><h1>Create your account</h1><input id="sn" placeholder="Full name"><input id="se" type="email" placeholder="Email"><input id="sp" type="password" placeholder="Password (8+ characters)"><input id="sc" type="password" placeholder="Confirm password"><button onclick="signup()">Create account</button><p>Already registered? <a onclick="loginView()">Login</a></p></div><div id="msg"></div></div></div>
-<div id="app" class="hide"><header><b>Prep<span>Pulse</span></b><nav><a href="#dashboard">Dashboard</a><a href="#lectures">Lectures</a><a href="#tests">Mock Tests</a><a href="#progress">Progress</a></nav><div><span id="uname"></span> <button class="logout" onclick="logout()">Logout</button></div></header><main>
-<section class="hero" id="dashboard"><div><small>PERSONAL EXAM PREPARATION</small><h1>Prepare smarter.<br><em>Perform stronger.</em></h1><p>Turn lectures into focused mock-test practice and track progress over time.</p><button onclick="document.querySelector('#tests').scrollIntoView({behavior:'smooth'})">Start a Mock Test →</button></div><aside><small>BEST PERFORMANCE</small><strong id="heroScore">—</strong><span id="heroText">No tests completed yet</span></aside></section>
-<section class="stats"><div>Tests Taken<strong id="taken">0</strong></div><div>Average Score<strong id="avg">0%</strong></div><div>Best Score<strong id="best">0%</strong></div><div>Questions Answered<strong id="answered">0</strong></div></section>
-<section id="lectures"><small>LECTURE LIBRARY</small><h2>Your lectures</h2><div class="card add"><div><h3>Add YouTube lectures</h3><p>Paste one or more links, one per line.</p></div><textarea id="links" placeholder="https://youtube.com/..." ></textarea><button onclick="addLectures()">Add Lectures</button></div><div id="lectureList"></div></section>
-<section id="tests"><small>PRACTICE</small><h2>Mock tests</h2><div class="card test"><b>✦</b><div><h3>Practice Assessment</h3><p>Timed MCQ test • answers revealed only after submission</p></div><select id="count"><option>5</option><option selected>10</option><option>20</option></select><select id="mins"><option>5</option><option selected>10</option><option>20</option></select><button onclick="start()">Start</button></div></section>
-<section id="progress"><small>PERFORMANCE</small><h2>Progress history</h2><div class="card" id="history">Loading...</div></section></main></div>
-<div id="test" class="overlay hide"><div class="panel"><div class="testhead"><div><small>LIVE TEST</small><h2>Practice Assessment</h2></div><strong id="timer">10:00</strong></div><div class="bar"><i id="bar"></i></div><div id="q"></div><div class="actions"><button class="secondary" onclick="prev()">Previous</button><span id="num"></span><button onclick="next()">Next</button></div><div id="nav" class="qnav"></div><button class="submit" onclick="submitTest()">Submit Test</button></div></div>
-<div id="result" class="overlay hide"><div class="panel"><div class="center"><small>TEST COMPLETE</small><h1>Test performance</h1><p>Review your answers and understand where to improve.</p></div><div class="resultstats"><div><b id="rs">0%</b>Score</div><div><b id="rc">0</b>Correct</div><div><b id="rw">0</b>Wrong</div><div><b id="ru">0</b>Unanswered</div></div><div id="review"></div><button onclick="closeResult()">Back to Dashboard</button></div></div><script src="js/app.js"></script></body></html>
+<!doctype html><html>
+  <head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PrepPulse</title><link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+      
+    </script>
+  </head>
+  <body>
+<div id="auth" class="auth">
+  <div class="brand">Prep<span>Pulse</span>
+  </div><div class="authbox"><div id="login">
+    <small>WELCOME BACK</small>
+    <h1>Login to PrepPulse</h1>
+    <p>Continue your mock-test preparation.</p>
+    <input id="le" type="email" placeholder="Email">
+    <input id="lp" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p>New here? <a href="#" id="showSignup">Create account</a></p>
+    </p>
+  </div>
+    <div id="signup" class="hide">
+      <small>GET STARTED</small>
+      <h1>Create your account</h1>
+      <input id="sn" placeholder="Full name">
+      <input id="se" type="email" placeholder="Email">
+      <input id="sp" type="password" placeholder="Password (8+ characters)">
+      <input id="sc" type="password" placeholder="Confirm password">
+      <button onclick="signup()">Create account</button>
+      <p>Already registered? <a href="#" id="showLogin">Login</a></p>
+      </p></div>
+    <div id="msg">
+      
+    </div>
+  </div>
+</div>
+<div id="app" class="hide"><header>
+  <b>Prep<span>Pulse</span>
+  </b>
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#lectures">Lectures</a>
+    <a href="#tests">Mock Tests</a>
+    <a href="#progress">Progress</a>
+  </nav>
+  <div>
+    <span id="uname">
+    
+  </span> 
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+</header>
+  <main>
+<section class="hero" id="dashboard"><div>
+  <small>PERSONAL EXAM PREPARATION</small>
+  <h1>Prepare smarter.<br><em>Perform stronger.</em>
+  </h1><p>Turn lectures into focused mock-test practice and track progress over time.</p>
+  <button onclick="document.querySelector('#tests').scrollIntoView({behavior:'smooth'})">Start a Mock Test →</button>
+</div><aside><small>BEST PERFORMANCE</small>
+  <strong id="heroScore">—</strong><span id="heroText">No tests completed yet</span></aside></section>
+<section class="stats"><div>Tests Taken<strong id="taken">0</strong>
+</div><div>Average Score<strong id="avg">0%</strong></div>
+  <div>Best Score<strong id="best">0%</strong></div>
+  <div>Questions Answered<strong id="answered">0</strong>
+  </div></section>
+<section id="lectures"><small>LECTURE LIBRARY</small>
+  <h2>Your lectures</h2><div class="card add"><div>
+    <h3>Add YouTube lectures</h3><p>Paste one or more links, one per line.</p>
+  </div><textarea id="links" placeholder="https://youtube.com/..." >
+    
+  </textarea>
+    <button onclick="addLectures()">Add Lectures</button>
+  </div><div id="lectureList"></div>
+</section>
+<section id="tests"><small>PRACTICE</small><h2>Mock tests</h2>
+  <div class="card test"><b>✦</b><div><h3>Practice Assessment</h3>
+    <p>Timed MCQ test • answers revealed only after submission</p></div>
+    <select id="count"><option>5</option><option selected>10</option>
+      <option>20</option></select><select id="mins"><option>5</option>
+        <option selected>10</option><option>20</option></select>
+    <button onclick="start()">Start</button>
+  </div></section>
+<section id="progress">
+  <small>PERFORMANCE</small>
+  <h2>Progress history</h2>
+  <div class="card" id="history">Loading...</div>
+</section>
+  </main>
+</div>
+<div id="test" class="overlay hide">
+  <div class="panel"><div class="testhead"><div>
+    <small>LIVE TEST</small>
+    <h2>Practice Assessment</h2>
+  </div>
+    <strong id="timer">10:00</strong></div>
+    <div class="bar"><i id="bar"></i>
+    </div>
+    <div id="q"></div>
+    <div class="actions">
+      <button class="secondary" onclick="prev()">Previous</button>
+      <span id="num"></span>
+      <button onclick="next()">Next</button>
+    </div><div id="nav" class="qnav"></div>
+    <button class="submit" onclick="submitTest()">Submit Test</button>
+  </div>
+</div>
+<div id="result" class="overlay hide">
+  <div class="panel">
+    <div class="center">
+    <small>TEST COMPLETE</small>
+      <h1>Test performance</h1>
+      <p>Review your answers and understand where to improve.</p>
+    </div><div class="resultstats"><div>
+      <b id="rs">0%</b>Score</div><div>
+        <b id="rc">0</b>Correct</div>
+      <div><b id="rw">0</b>Wrong</div><div>
+        <b id="ru">0</b>Unanswered</div></div>
+    <div id="review"></div><button onclick="closeResult()">Back to Dashboard</button></div>
+</div><script src="js/app.js">
+  
+</script>
+  </body>
+</html>
