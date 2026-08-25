@@ -36,7 +36,17 @@ async function dash(){let h=await history(),n=h.length,a=n?Math.round(h.reduce((
 function addLectures(){let x=el("links").value.trim();if(!x)return;x.split(/\n+/).filter(Boolean).forEach(u=>lectures.push({url:u,date:new Date().toLocaleDateString()}));localStorage.setItem("pp_lect",JSON.stringify(lectures));el("links").value="";renderLectures()}function renderLectures(){el("lectureList").innerHTML=lectures.map(x=>`<div class="lecture">▶ &nbsp; <b>YouTube Lecture</b><div>${x.url}</div><small>${x.date}</small></div>`).join("")}
 function start(){let n=+el('count').value;qs=Array.from({length:n},(_,x)=>bank[x%bank.length]);ans=Array(n).fill(null);i=0;left=+el('mins').value*60;el("test").classList.remove("hide");render();clearInterval(timerId);timerId=setInterval(()=>{left--;clock();if(left<=0)submitTest(true)},1000);clock()}function clock(){let m=Math.floor(left/60),s=left%60;el("timer").textContent=`${m}:${String(s).padStart(2,"0")}`}function render(){let q=qs[i];el("bar").style.width=((i+1)/qs.length*100)+"%";el("num").textContent=`Question ${i+1} / ${qs.length}`;el("q").innerHTML=`<p>Question ${i+1}</p><h3>${q[0]}</h3>`+q[1].map((o,k)=>`<label class="option"><input type="radio" name="a" ${ans[i]===k?"checked":""} onchange="pick(${k})"> ${String.fromCharCode(65+k)}. ${o}</label>`).join("");el("nav").innerHTML=qs.map((_,x)=>`<button class="${ans[x]!==null?"on":""}" onclick="go(${x})">${x+1}</button>`).join("")}function pick(k){ans[i]=k;render()}function prev(){if(i)i--;render()}function next(){if(i<qs.length-1)i++;render()}function go(x){i=x;render()}
 async function submitTest(force=false){if(!force&&!confirm("Submit this test? You cannot change answers afterward."))return;clearInterval(timerId);let c=0,w=0,u=0;ans.forEach((a,x)=>a===null?u++:a===qs[x][2]?c++:w++);let score=Math.round(c/qs.length*100);let {error}=await supabaseClient.from("test_attempts").insert({user_id:user.id,test_title:"Practice Assessment",total_questions:qs.length,correct:c,wrong:w,unanswered:u,score});if(error)return alert(error.message);el("test").classList.add("hide");el("result").classList.remove("hide");el("rs").textContent=score+"%";el("rc").textContent=c;el("rw").textContent=w;el("ru").textContent=u;el("review").innerHTML=qs.map((q,x)=>`<div class="review"><h3>${x+1}. ${q[0]}</h3><p class="${ans[x]===q[2]?"good":"bad"}">${ans[x]===q[2]?"✓ Correct":ans[x]===null?"— Unanswered":"✕ Incorrect"}</p><p><b>Your answer:</b> ${ans[x]===null?"Not answered":String.fromCharCode(65+ans[x])+". "+q[1][ans[x]]}</p><p><b>Correct answer:</b> ${String.fromCharCode(65+q[2])+". "+q[1][q[2]]}</p><p><b>Explanation:</b> ${q[3]}</p></div>`).join("");await dash()}function closeResult(){el("result").classList.add("hide");dash()}
-(async()=>{renderLectures();let {data}=await supabaseClient.auth.getSession();if(data.session){await profile(data.session.user);show(data.session.user)}else view(true)})();
+document.getElementById("showLogin").addEventListener("click", function(e) {
+    e.preventDefault();
+    view(true);
+});
+
+document.getElementById("showSignup").addEventListener("click", function(e) {
+    e.preventDefault();
+    view(false);
+});
+(async()=>{renderLectures();
+           let {data}=await supabaseClient.auth.getSession();if(data.session){await profile(data.session.user);show(data.session.user)}else view(true)})();
 // Make functions available to HTML onclick handlers
 window.view = view;
 window.signupView = signupView;
