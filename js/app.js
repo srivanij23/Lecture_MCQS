@@ -1,7 +1,7 @@
 const SUPABASE_URL = "https://hokylzsapawjboovmfmx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_dxb4qGGKVTipdsLToFkeSg_Ck-MfLKs";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const $ = (id) => document.getElementById(id);
+function el(id) {   return document.getElementById(id); }
 const bank=[["Which approach most directly strengthens retrieval from memory?",
              ["Passive reading","Active recall","Highlighting","Rewatching"],1,"Active recall requires retrieving information without looking at the answer."],
             ["What is the primary purpose of a timed mock test?",
