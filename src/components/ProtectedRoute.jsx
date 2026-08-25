@@ -1,0 +1,1 @@
+import{Navigate,Outlet,useLocation}from"react-router-dom";export default function ProtectedRoute({session}){const l=useLocation();return session?<Outlet/>:<Navigate to="/login" state={{from:l}} replace/>}
