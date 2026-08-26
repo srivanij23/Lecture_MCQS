@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://hokylzsapawjboovmfmx.supabase.co";
-const SUPABASE_KEY = "sb_publishable_dxb4qGGKVTipdsLToFkeSg_Ck-MfLKs";
+const SUPABASE_KEY = "sb_publishable_dxb4qGGKVTipdsLToFkeSg_Ck-MfLKss";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 function el(id) {   return document.getElementById(id); }
 const bank=[["Which approach most directly strengthens retrieval from memory?",
